@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>လစာမှတ်တမ်း ၂၀၂၆ | Created by Swam Htet Aung</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary: #818cf8; --bg: #0f172a; --card-bg: rgba(30, 41, 59, 0.9);
+            --text: #f1f5f9; --input-bg: #1e293b; --border: #334155;
+            --danger: #ef4444; --success: #22c55e;
+        }
+        .light-theme {
+            --bg: #f8fafc; --card-bg: rgba(255, 255, 255, 0.9);
+            --text: #1e293b; --input-bg: #ffffff; --border: #e2e8f0;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding: 10px; color: var(--text); transition: 0.3s; }
+        .container { max-width: 550px; margin: auto; background: var(--card-bg); padding: 20px; border-radius: 30px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.5); position: relative; }
+        
+        .header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .theme-btn { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: bold; }
+
+        .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 11px; color: var(--primary); margin-bottom: 4px; font-weight: 600; }
+        input, select { width: 100%; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 14px; box-sizing: border-box; }
+        
+        .calendar-card { background: var(--input-bg); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 20px; }
+        .cal-header { display: grid; grid-template-columns: 1.3fr 0.8fr 0.8fr 1.1fr; background: #4f46e5; color: white; padding: 12px 5px; font-size: 11px; text-align: center; font-weight: bold; }
+        .scroll-area { max-height: 350px; overflow-y: auto; }
+        .day-row { display: grid; grid-template-columns: 1.3fr 0.8fr 0.8fr 1.1fr; padding: 10px 5px; border-bottom: 1px solid var(--border); align-items: center; text-align: center; font-size: 12px; }
+        .sunday { background: rgba(239, 68, 68, 0.1); color: var(--danger); font-weight: bold; }
+        
+        input[type="checkbox"] { width: 22px; height: 22px; accent-color: #4f46e5; cursor: pointer; }
+
+        .result-card { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); color: white; padding: 20px; border-radius: 25px; text-align: center; margin-bottom: 15px; }
+        .total-amount { margin: 5px 0; font-size: 32px; font-weight: 800; }
+        
+        .btn-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .btn { padding: 12px; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 12px; }
+        .btn-pdf { background: #1e293b; color: white; border: 1px solid var(--border); }
+        .btn-save { background: #f59e0b; color: white; grid-column: span 2; }
+        .btn-reset { background: var(--danger); color: white; grid-column: span 2; margin-top: 5px; opacity: 0.8; }
+        
+        .footer-credit { text-align: center; margin-top: 25px; }
+        .author-name { font-weight: 800; color: var(--primary); background: linear-gradient(45deg, #818cf8, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 15px; }
+        .social-links { display: flex; justify-content: center; gap: 12px; margin-top: 10px; }
+        .social-btn { text-decoration: none; color: white; font-size: 11px; padding: 8px 12px; border-radius: 20px; display: flex; align-items: center; gap: 5px; }
+        .fb-btn { background: #1877F2; } .ph-btn { background: #22c55e; }
+    </style>
+</head>
+<body class="dark-theme">
+
+<div class="container" id="salary-app">
+    <div class="header-flex">
+        <h2 style="margin:0; color:var(--primary); font-size: 17px;">လစာမှတ်တမ်း ၂၀၂၆ (ဘတ်) 🇹🇭</h2>
+        <button class="theme-btn" onclick="toggleTheme()">🌓 Mode</button>
+    </div>
+
+    <div class="setup-grid">
+        <div class="input-group"><label>လရွေးချယ်ပါ</label>
+            <select id="monthSelect" onchange="initCalendar()">
+                <option value="0">ဇန်နဝါရီ</option><option value="1">ဖေဖော်ဝါရီ</option>
+                <option value="2">မတ်</option><option value="3">ဧပြီ</option>
+                <option value="4">မေ</option><option value="5">ဇွန်</option>
+                <option value="6">ဇူလိုင်</option><option value="7">သြဂုတ်</option>
+                <option value="8">စက်တင်ဘာ</option><option value="9">အောက်တိုဘာ</option>
+                <option value="10">နိုဝင်ဘာ</option><option value="11">ဒီဇင်ဘာ</option>
+            </select>
+        </div>
+        <div class="input-group"><label>၁ ရက်လစာ (Baht)</label><input type="number" id="dailyRate" value="400" oninput="saveAndCalc()"></div>
+        <div class="input-group"><label>OT ၁ နာရီနှုန်း (Baht)</label><input type="number" id="otRateInput" value="75" oninput="saveAndCalc()"></div>
+        <div class="input-group"><label>OT သတ်မှတ်နာရီ (Hrs)</label><input type="number" id="otHoursInput" value="2.5" step="0.1" oninput="saveAndCalc()"></div>
+        <div class="input-group"><label>နေ့စဉ်စရိတ် (Baht)</label><input type="number" id="allowance" value="100" oninput="saveAndCalc()"></div>
+        <div class="input-group"><label>ကားခနှုတ်ယူခြင်း (Baht)</label><input type="number" id="carDeduct" value="60" oninput="saveAndCalc()"></div>
+        <div class="input-group"><label style="color: #22c55e;">ရက်မှန်ကြေး (Baht)</label><input type="number" id="bonusAmount" value="500" oninput="saveAndCalc()"></div>
+        <div class="input-group"><label style="color: #fbbf24;">အခွန်/ပကန်စံ နှုတ်ယူခြင်း</label><input type="number" id="taxDeduct" value="0" oninput="saveAndCalc()"></div>
+    </div>
+
+    <div class="calendar-card">
+        <div class="cal-header">
+            <div>ရက်စွဲ</div>
+            <div>ဆင်း</div>
+            <div>OT</div>
+            <div>ရုံးပိတ်ရက်</div>
+        </div>
+        <div class="scroll-area" id="calendarBody"></div>
+    </div>
+
+    <div class="result-card">
+        <p style="font-size: 13px; margin:0;">စုစုပေါင်း ရရှိမည့်လစာ</p>
+        <h1 id="totalDisplay" class="total-amount">0 ฿</h1>
+        <p id="details-bottom" style="font-size: 11px; opacity: 0.9; margin:0;"></p>
+        <p style="font-size: 10px; color: #fbbf24; margin-top: 5px;">* ရုံးပိတ်ရက်နားသော်လည်း ရက်မှန်ကြေး ရရှိပါသည်</p>
+    </div>
+
+    <div class="btn-box">
+        <button class="btn btn-pdf" onclick="savePDF()">📄 PDF သိမ်းမည်</button>
+        <button class="btn btn-pdf" style="background:#64748b" onclick="window.print()">🖨️ ပရင့်ထုတ်မည်</button>
+        <button class="btn btn-save" onclick="saveToHistory()">⭐ လအလိုက် မှတ်တမ်းတင်မည်</button>
+        <button class="btn btn-reset" onclick="resetData()">⚠️ ဒေတာအားလုံး ဖျက်မည်</button>
+    </div>
+    
+    <div id="historyBox"></div>
+
+    <div class="footer-credit">
+        <div style="height: 1px; background: var(--border); margin-bottom: 15px;"></div>
+        <p>Developed with ❤️ by <br><span class="author-name">Swam Htet Aung</span></p>
+        <div class="social-links">
+            <a href="fb://facewebmodal/f?href=https://www.facebook.com/share/1AyVjp19jH/" class="social-btn fb-btn"><i class="fab fa-facebook"></i> Facebook</a>
+            <a href="tel:+66900882349" class="social-btn ph-btn"><i class="fas fa-phone-alt"></i> Call Now</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const dayNames = ["တနင်္ဂနွေ", "တနင်္လာ", "အင်္ဂါ", "ဗုဒ္ဓဟူး", "ကြာသပတေး", "သောကြာ", "စနေ"];
+
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('sal_theme_final', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+
+    function initCalendar() {
+        const month = parseInt(document.getElementById('monthSelect').value);
+        const daysInMonth = new Date(2026, month + 1, 0).getDate();
+        const container = document.getElementById('calendarBody');
+        container.innerHTML = '';
+        const savedData = JSON.parse(localStorage.getItem(`sal_v8_data_${month}`)) || {};
+
+        for (let i = 1; i <= daysInMonth; i++) {
+            const date = new Date(2026, month, i);
+            const isSun = date.getDay() === 0;
+            const row = document.createElement('div');
+            row.className = `day-row ${isSun ? 'sunday' : ''}`;
+            row.innerHTML = `
+                <div style="text-align:left;">${i}-${month+1}-26 (${dayNames[date.getDay()]})</div>
+                <div><input type="checkbox" class="work-check" data-sun="${isSun}" ${savedData[i]?.work ? 'checked' : ''} onchange="saveAndCalc()"></div>
+                <div><input type="checkbox" class="ot-check" data-sun="${isSun}" ${savedData[i]?.ot ? 'checked' : ''} onchange="saveAndCalc()"></div>
+                <div><input type="checkbox" class="gov-check" ${savedData[i]?.gov ? 'checked' : ''} onchange="saveAndCalc()"></div>
+            `;
+            container.appendChild(row);
+        }
+        loadSettings(); loadHistory(); calculate();
+    }
+
+    function saveAndCalc() {
+        const month = document.getElementById('monthSelect').value;
+        const works = document.querySelectorAll('.work-check');
+        const ots = document.querySelectorAll('.ot-check');
+        const govs = document.querySelectorAll('.gov-check');
+        let monthData = {};
+        works.forEach((chk, i) => { 
+            monthData[i + 1] = { work: chk.checked, ot: ots[i].checked, gov: govs[i].checked }; 
+        });
+        localStorage.setItem(`sal_v8_data_${month}`, JSON.stringify(monthData));
+        localStorage.setItem('sal_v8_settings', JSON.stringify({
+            daily: document.getElementById('dailyRate').value,
+            otRate: document.getElementById('otRateInput').value,
+            otHours: document.getElementById('otHoursInput').value,
+            allow: document.getElementById('allowance').value,
+            car: document.getElementById('carDeduct').value,
+            bonus: document.getElementById('bonusAmount').value,
+            tax: document.getElementById('taxDeduct').value
+        }));
+        calculate();
+    }
+
+    function loadSettings() {
+        const s = JSON.parse(localStorage.getItem('sal_v8_settings'));
+        if (s) {
+            document.getElementById('dailyRate').value = s.daily;
+            document.getElementById('otRateInput').value = s.otRate;
+            document.getElementById('otHoursInput').value = s.otHours;
+            document.getElementById('allowance').value = s.allow;
+            document.getElementById('carDeduct').value = s.car;
+            document.getElementById('bonusAmount').value = s.bonus || 500;
+            document.getElementById('taxDeduct').value = s.tax || 0;
+        }
+    }
+
+    function calculate() {
+        const daily = +document.getElementById('dailyRate').value || 0;
+        const otRate = +document.getElementById('otRateInput').value || 0;
+        const otHours = +document.getElementById('otHoursInput').value || 0;
+        const allw = +document.getElementById('allowance').value || 0;
+        const carDeduct = +document.getElementById('carDeduct').value || 0;
+        const bonusSet = +document.getElementById('bonusAmount').value || 0;
+        const taxDeduct = +document.getElementById('taxDeduct').value || 0;
+
+        const works = document.querySelectorAll('.work-check');
+        const ots = document.querySelectorAll('.ot-check');
+        const govs = document.querySelectorAll('.gov-check');
+
+        let total = 0, workDays = 0, totalOtHours = 0, missedDayForBonus = false;
+
+        works.forEach((chk, i) => {
+            const isSun = chk.getAttribute('data-sun') === "true";
+            const isGov = govs[i].checked;
+            const isWorking = chk.checked;
+            const isOT = ots[i].checked;
+
+            if (isGov) {
+                if (isWorking) {
+                    total += (daily * 2) + allw - carDeduct;
+                    workDays++;
+                } else {
+                    total += daily;
+                }
+            } else if (isWorking) {
+                workDays++;
+                let multiplier = isSun ? 2 : 1;
+                total += (daily * multiplier) + allw - carDeduct;
+            } else if (!isSun) {
+                missedDayForBonus = true;
+            }
+            
+            if (isOT) {
+                let otMultiplier = (isSun || isGov) ? 3 : 1;
+                total += (otHours * otRate * otMultiplier);
+                totalOtHours += otHours; // OT နာရီ စုစုပေါင်းပေါင်းခြင်း
+            }
+        });
+
+        let finalBonus = (!missedDayForBonus && workDays > 0) ? bonusSet : 0;
+        let finalResult = (total + finalBonus) - taxDeduct;
+
+        document.getElementById('totalDisplay').innerText = (finalResult < 0 ? 0 : finalResult).toLocaleString() + " ฿";
+        document.getElementById('details-bottom').innerText = 
+            `ရက်မှန်ကြေး: ${finalBonus} ฿ | အလုပ်ဆင်း: ${workDays} ရက် | OT စုစုပေါင်း: ${totalOtHours} နာရီ`;
+    }
+
+    function saveToHistory() {
+        const m = document.getElementById('monthSelect').options[document.getElementById('monthSelect').selectedIndex].text;
+        const t = document.getElementById('totalDisplay').innerText;
+        let h = JSON.parse(localStorage.getItem('sal_v8_hist')) || [];
+        h.push({ m, t, id: Date.now() });
+        localStorage.setItem('sal_v8_hist', JSON.stringify(h));
+        loadHistory();
+    }
+
+    function loadHistory() {
+        const h = JSON.parse(localStorage.getItem('sal_v8_hist')) || [];
+        const b = document.getElementById('historyBox');
+        b.innerHTML = h.length ? '<h4 style="font-size:13px; color:var(--primary); margin-top:20px;">မှတ်တမ်းများ</h4>' : '';
+        h.forEach(item => { b.innerHTML += `<div class="history-item" style="background:var(--input-bg); padding:10px; border-radius:12px; margin-bottom:5px; display:flex; justify-content:space-between; border:1px solid var(--border); font-size:13px;"><b>${item.m}</b> <span>${item.t}</span></div>`; });
+    }
+
+    function savePDF() {
+        html2pdf().set({ margin: 5, filename: 'Salary_2026.pdf', html2canvas: { scale: 2 } }).from(document.getElementById('salary-app')).save();
+    }
+
+    function resetData() {
+        if(confirm("အကုန်ဖျက်မှာလား?")) { localStorage.clear(); location.reload(); }
+    }
+
+    initCalendar();
+</script>
+</body>
+</html>
